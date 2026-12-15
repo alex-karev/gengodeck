@@ -12,14 +12,15 @@ Do not run `--help` or explore the engine source, readme or agents.md unless dia
 ## Arguments
 
 ```text
-gengodeck input [output] [--theme THEME] [--vocabulary VOCABULARY] [--screenshot SELECTOR PNG]
+gengodeck input [output] [--theme THEME] [--vocabulary VOCABULARY] [--notes mobile|print] [--screenshot SELECTOR PNG]
 ```
 
-- `input`: presentation TOML path, or existing PPTX when using `--screenshot`.
-- `output`: optional output base; `deck.pptx` produces `deck_<locale>.pptx` for each configured locale. Pass it explicitly as shown below.
+- `input`: presentation TOML path, or existing PPTX when using `--screenshot` or `--notes`.
+- `output`: optional output base, defaulting to the input path with a `.pptx` suffix; `deck.pptx` produces `deck_<locale>.pptx` for each configured locale. Pass it explicitly as shown below.
 - `--theme THEME`: theme TOML path overriding `include_theme`; inline theme fields still win.
 - `--vocabulary VOCABULARY`: vocabulary TOML path overriding `include_vocabulary`; inline vocabulary entries still win. Use only when requested.
 
+- `--notes mobile|print`: export saved presenter notes as `<output_stem>_notes_<locale>.pdf` beside the decks. Mobile uses larger text and small margins on narrow pages; print uses A4.
 - `--screenshot SELECTOR PNG`: export SVG → PNG previews without Office. Select one-based slides with `2`, `2-4`, or `2,5,8,9`; append `;COLSxROWS` for a grid. Quote selectors containing `;`. `--screenshot '2,5,8,9;2x2' screenshots/grid.png` writes one grid. `--screenshot 2-4 scr.png` writes `scr_2.png` through `scr_4.png`. Overflow grids paginate as `grid_1.png`, etc.; multilingual builds add locale suffixes before numbering. CairoSVG rasterizes the built slide geometry; these previews are not exact Office renders.
 
 ## Environment

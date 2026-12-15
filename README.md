@@ -70,12 +70,21 @@ uv run gengodeck my-talk/presentation.toml my-talk/my-talk.pptx
 This creates `my-talk/my-talk_en.pptx` and `my-talk/my-talk_zh.pptx`. Change `locales` in the presentation to select languages. Keep the TOML and assets alongside the generated decks for later edits.
 
 ```text
-gengodeck input [output] [--theme THEME] [--vocabulary VOCABULARY] [--screenshot SELECTOR PNG]
+gengodeck input [output] [--theme THEME] [--vocabulary VOCABULARY] [--notes mobile|print] [--screenshot SELECTOR PNG]
 ```
 
-`input` is the presentation TOML; `output` is the output filename base. The optional flags override included theme or vocabulary files. Inline settings still take precedence.
+`input` is the presentation TOML; `output` is the output filename base. When omitted, the base uses the input path with a `.pptx` suffix. The theme and vocabulary flags override included files. Inline settings still take precedence.
 
-Export slides as individual PNGs or a grid, without LibreOffice:
+Export the final presenter notes alongside each PowerPoint:
+
+```sh
+uv run gengodeck my-talk/presentation.toml my-talk/my-talk.pptx --notes mobile
+uv run gengodeck my-talk/presentation.toml my-talk/my-talk.pptx --notes print
+```
+
+Both commands write `my-talk_notes_en.pdf` and `my-talk_notes_zh.pdf` beside the decks. Choose one format per run: `mobile` uses a narrow portrait page, larger text and small margins; `print` uses A4 pages and print-sized text.
+
+Export slides as individual PNGs or a grid:
 
 ```sh
 uv run gengodeck my-talk/my-talk_en.pptx --screenshot '2,5,8,9;2x2' screenshots/grid.png
@@ -83,8 +92,6 @@ uv run gengodeck my-talk/my-talk_en.pptx --screenshot 2-4 screenshots/slide.png
 ```
 
 The first command writes one 2×2 grid; the second writes `slide_2.png`, `slide_3.png`, and `slide_4.png`. Grid sizes use columns × rows; longer selections produce numbered grids. For TOML input, screenshots follow generation and add locale suffixes when multiple languages are configured.
-
-No AI agent or PowerPoint installation is needed to generate files. Open the result in your presentation app to review the final appearance.
 
 ## Pi Agent Skill
 

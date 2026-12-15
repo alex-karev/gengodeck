@@ -311,6 +311,7 @@ name = "gengodeck"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "cairocffi" },
     { name = "cairosvg" },
     { name = "pillow" },
     { name = "platformdirs" },
@@ -322,6 +323,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "cairocffi", specifier = ">=1.7,<2" },
     { name = "cairosvg", specifier = ">=2.7.1,<3" },
     { name = "pillow", specifier = ">=11,<13" },
     { name = "platformdirs", specifier = ">=4,<5" },

@@ -11,7 +11,9 @@ from .validation import validate_deck, validate_package
 
 
 # Write one checked PowerPoint deck for each configured presentation language.
-def generate(input_path, output_path, theme_path=None, vocabulary_path=None):
+def generate(input_path, output_path, theme_path=None, vocabulary_path=None, notes=None):
+    if notes is not None and notes not in ('mobile', 'print'):
+        raise ValueError('notes mode must be mobile or print')
     model = load_presentation(input_path, theme_override=theme_path,
                               vocabulary_override=vocabulary_path)
     data = model.model_dump(exclude_none=True)
@@ -32,6 +34,10 @@ def generate(input_path, output_path, theme_path=None, vocabulary_path=None):
         minimum = min((size for _, size in deck.fit_records), default=0)
         print(f'Saved {target.name}: {len(deck.prs.slides)} slides; '
               f'minimum fitted font {minimum:g} pt; geometry, text-fit, images, ZIP and notes checked.')
+        if notes is not None:
+            from .notes_pdf import export_notes
+            notes_target = output.with_name(f'{output.stem}_notes_{locale}.pdf')
+            export_notes(target, notes_target, notes)
         written.append(target)
     return written
 
@@ -42,8 +48,12 @@ def main(argv=None):
     try:
         if args.input.suffix.lower() == '.pptx':
             written = [args.input]
+            if args.notes is not None:
+                from .notes_pdf import existing_notes_target, export_notes
+                target = existing_notes_target(args.input, args.output)
+                export_notes(args.input, target, args.notes)
         else:
-            written = generate(args.input, args.output, args.theme, args.vocabulary)
+            written = generate(args.input, args.output, args.theme, args.vocabulary, args.notes)
         if args.screenshot:
             from .screenshots import export_screenshots
             selection, destination = args.screenshot
