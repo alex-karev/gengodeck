@@ -1,0 +1,11 @@
+# Vocabulary is keyed by presentation locale. Matching visible slide text
+# adds one glossary line to presenter notes in that locale.
+[vocabulary.en]
+"placeholder" = "占位符"
+"diagram" = "图表"
+"layout" = "布局"
+
+[vocabulary.zh]
+"占位符" = "placeholder"
+"图表" = "diagram"
+"布局" = "layout"

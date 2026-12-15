@@ -1,0 +1,215 @@
+# Standalone diagram example: transparent canvas with boxes, text and connectors.
+type = "diagram"
+width = 1000
+height = 440
+
+# Optional accessible/localized diagram title.
+[title]
+en = "Example architecture"
+zh = "示例架构"
+
+# Outer group: background fill, dashed border, rounded corners and opacity.
+[[elements]]
+type = "box"
+x = 20
+y = 20
+width = 960
+height = 400
+tone = "neutral"
+fill = "background"
+border = "dashed"
+radius = 24
+stroke_width = 2
+fill_opacity = 0.85
+
+# Input box: subtle themed fill with a solid border.
+[[elements]]
+type = "box"
+x = 50
+y = 160
+width = 220
+height = 110
+tone = "blue"
+fill = "subtle"
+border = "solid"
+radius = 16
+stroke_width = 3
+
+# Decorative accent strip demonstrating fill = "solid" and border = "none".
+[[elements]]
+type = "box"
+x = 50
+y = 160
+width = 12
+height = 110
+tone = "blue"
+fill = "solid"
+border = "none"
+radius = 6
+
+# Text: localized copy, weight, alignment, width limit and line height.
+[[elements]]
+type = "text"
+x = 64
+y = 202
+text = { en = "Local\ninput", zh = "本地\n输入" }
+size = 30
+weight = 700
+align = "left"
+color = "foreground"
+max_width = 170
+line_height = 1.2
+
+[[elements]]
+type = "text"
+x = 64
+y = 250
+text = { en = "placeholder step", zh = "占位步骤" }
+size = 18
+weight = 400
+align = "left"
+color = "muted"
+max_width = 170
+line_height = 1.2
+
+# Center box using the magenta palette tone.
+[[elements]]
+type = "box"
+x = 380
+y = 140
+width = 260
+height = 150
+tone = "magenta"
+fill = "subtle"
+border = "solid"
+radius = 18
+stroke_width = 3
+
+[[elements]]
+type = "text"
+x = 510
+y = 205
+text = { en = "Process", zh = "处理" }
+size = 30
+weight = 700
+align = "center"
+color = "foreground"
+max_width = 220
+line_height = 1.2
+
+[[elements]]
+type = "text"
+x = 510
+y = 242
+text = { en = "diagram", zh = "图表" }
+size = 18
+weight = 400
+align = "center"
+color = "muted"
+max_width = 220
+line_height = 1.2
+
+# Output box using the green palette tone.
+[[elements]]
+type = "box"
+x = 700
+y = 160
+width = 250
+height = 110
+tone = "green"
+fill = "subtle"
+border = "solid"
+radius = 16
+stroke_width = 3
+
+[[elements]]
+type = "text"
+x = 825
+y = 205
+text = { en = "Result", zh = "结果" }
+size = 30
+weight = 700
+align = "center"
+color = "foreground"
+max_width = 210
+line_height = 1.2
+
+[[elements]]
+type = "text"
+x = 825
+y = 242
+text = { en = "placeholder output", zh = "占位输出" }
+size = 18
+weight = 400
+align = "center"
+color = "muted"
+max_width = 210
+line_height = 1.2
+
+# Outline-only note box demonstrating fill = "none".
+[[elements]]
+type = "box"
+x = 380
+y = 320
+width = 260
+height = 70
+tone = "yellow"
+fill = "none"
+border = "dashed"
+radius = 14
+stroke_width = 2
+
+[[elements]]
+type = "text"
+x = 510
+y = 362
+text = { en = "Optional note", zh = "可选注释" }
+size = 20
+weight = 400
+align = "center"
+color = "muted"
+max_width = 220
+line_height = 1.2
+
+# Right-aligned text demonstrates the right alignment mode.
+[[elements]]
+type = "text"
+x = 950
+y = 78
+text = { en = "right aligned", zh = "右对齐" }
+size = 18
+weight = 400
+align = "right"
+color = "accent"
+max_width = 220
+line_height = 1.2
+
+# Connector fields: points, color, stroke width, arrow head (none/start/end/both), dashed.
+[[elements]]
+type = "connector"
+points = [[270, 215], [380, 215]]
+color = "blue"
+stroke_width = 4
+head = "end"
+
+[[elements]]
+type = "connector"
+points = [[640, 215], [700, 215]]
+color = "green"
+stroke_width = 4
+head = "end"
+
+[[elements]]
+type = "connector"
+points = [[510, 290], [510, 320]]
+color = "orange"
+stroke_width = 3
+head = "both"
+
+[[elements]]
+type = "connector"
+points = [[825, 270], [825, 400], [160, 400], [160, 270]]
+color = "muted"
+stroke_width = 3
+head = "end"
+dashed = true

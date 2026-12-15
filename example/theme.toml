@@ -1,0 +1,53 @@
+# A theme can inherit another theme file first; fields in this file override it.
+# include_theme = "path/to/base-theme.toml"
+
+mode = "light"
+# Colors accept six-digit hex values.
+background = "#FBFCFE"
+foreground = "#1B2430"
+accent = "#235789"
+brand_color = "#9E2A3A"
+muted = "#5F6C7B"
+positive_color = "#1B705A"
+link_color = "#235789"
+subtitle_color = "#355B7C"
+panel = "#F1F5FA"
+panel_alt = "#E4EDF7"
+table_header = "#235789"
+table_header_text = "#FFFFFF"
+
+# Appearance and typography options.
+page_number = true
+page_number_size = 13.0
+font = "Noto Sans CJK SC"
+mono_font = "DejaVu Sans Mono"
+title_size = 32.0
+body_size = 21.0
+cards = true
+card_rounding = 0.06
+rainbow_bullets = true
+rainbow_timelines = true
+code_style = "friendly"
+
+# Logo is a file or URL asset: type = "file"|"url".
+[logo]
+type = "file"
+source = "assets/logo.png"
+
+# Decorations: none | top_rule | underline | side_bar.
+[title_decorations]
+header = "underline"
+cover = "side_bar"
+closing = "side_bar"
+
+# Named palette used by diagram tones and rainbow accents.
+# Eight names are required; the alias "pallete" is also accepted.
+[palette]
+red = "#C04B5A"
+orange = "#B77432"
+yellow = "#B2922A"
+green = "#2F7E70"
+cyan = "#2E8195"
+blue = "#3B70A8"
+magenta = "#6F5BA6"
+brown = "#8A654B"

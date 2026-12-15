@@ -1,0 +1,20 @@
+# A standalone figure file declares its own type; include it without type.
+# Timeline supports vertical or horizontal orientation and 1-8 steps.
+type = "timeline"
+orientation = "vertical"
+
+[[steps]]
+label = { en = "Plan", zh = "规划" }
+text = { en = "Define the goal and constraints.", zh = "明确目标与约束。" }
+
+[[steps]]
+label = { en = "Build", zh = "构建" }
+text = { en = "Create a small working prototype.", zh = "制作可运行的原型。" }
+
+[[steps]]
+label = { en = "Test", zh = "测试" }
+text = { en = "Measure behavior and edge cases.", zh = "验证行为与边界情况。" }
+
+[[steps]]
+label = { en = "Share", zh = "分享" }
+text = { en = "Publish results and collect feedback.", zh = "发布结果并收集反馈。" }

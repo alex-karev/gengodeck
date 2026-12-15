@@ -1,0 +1,184 @@
+# Example presentation demonstrating gengodeck's supported TOML features.
+
+schema_version = 1
+locales = ["en", "zh"]
+repo = "https://example.com/gengodeck-demo"
+
+# Separate configuration files; relative paths resolve from this directory.
+include_theme = "theme.toml"
+include_vocabulary = "vocabulary.toml"
+
+# Inline theme fields override the included theme.
+[theme]
+page_number_size = 14.0
+
+# Map a presentation locale to the language used for its speaker notes.
+[note_locale]
+en = "zh"
+zh = "en"
+
+# Inline vocabulary entries merge with include_vocabulary; duplicate keys override the file.
+[vocabulary.en]
+"presenter" = "演讲者"
+
+[vocabulary.zh]
+"演讲者" = "presenter"
+
+# Slides are flat tables keyed by slide ID; use include = "path/to/slide.toml"
+# instead of fields to put a slide definition in a separate TOML file.
+
+[slides.title]
+# Layout: title | closing | two_columns_with_figure | bullets_metrics_figure |
+# bullets_with_figure | figure_focus | bullets_with_code | bullets | references |
+# two_columns | fullscreen_video | figure_only | two_figures | bullets_with_two_figures
+layout = "title"
+title = { en = "gengodeck Feature Tour", zh = "gengodeck 功能导览" }
+subtitle = { en = "A compact example of every supported input feature", zh = "所有输入特性的紧凑示例" }
+metadata = [
+    { en = "Placeholder presentation", zh = "占位演示文稿" },
+    { en = "Presenter: Example Author", zh = "演讲者：示例作者" },
+]
+# Local media asset; type = "url" is also supported for remote media.
+hero = { type = "file", source = "assets/hero.png" }
+summary = { en = "Every slide uses a different layout or input feature.", zh = "每张幻灯片使用不同的布局或输入特性。" }
+
+[slides.two_columns_with_figure]
+layout = "two_columns_with_figure"
+title = { en = "Two Columns with a Diagram", zh = "双栏与关系图" }
+sections = [
+    { heading = { en = "Inputs", zh = "输入" }, bullets = [{ en = "Localized titles and bullets", zh = "本地化标题与要点" }, { en = "Markdown-like emphasis is cleaned", zh = "类似 Markdown 的强调会被清理" }] },
+    { heading = { en = "Files", zh = "文件" }, bullets = [{ en = "Diagram defined in a separate TOML file", zh = "关系图定义在单独的 TOML 文件中" }, { en = "Layout supports grouped cards", zh = "布局支持分组卡片" }] },
+]
+# Figure include points to a standalone file whose own type is "diagram".
+figure = { include = "diagrams/architecture.toml" }
+footnote = { en = "Diagram source: diagrams/architecture.toml", zh = "关系图来源：diagrams/architecture.toml" }
+
+[slides.bullets_metrics_figure]
+layout = "bullets_metrics_figure"
+title = { en = "Bullets, Metrics and a Figure", zh = "要点、指标与图片" }
+bullets = [
+    { en = "Placeholder image on the bottom region", zh = "底部区域放置占位符图片" },
+    { en = "Metric labels are localized", zh = "指标标签支持本地化" },
+    { en = "Footnote is shown under the content", zh = "脚注显示在内容下方" },
+]
+metrics = [
+    { label = { en = "Coverage", zh = "覆盖率" }, value = { en = "100%", zh = "100%" } },
+    { label = { en = "Examples", zh = "示例数量" }, value = { en = "14 layouts", zh = "14 种布局" } },
+]
+figure = { type = "file", source = "assets/image-a.png" }
+footnote = { en = "Local image asset: assets/image-a.png", zh = "本地图片资源：assets/image-a.png" }
+
+[slides.bullets_with_figure]
+layout = "bullets_with_figure"
+title = { en = "Bullets with a Video", zh = "要点与视频" }
+bullets = [
+    { en = "Embedded video with a poster image", zh = "使用封面图的内嵌视频" },
+    { en = "fit = cover crops to the movie region", zh = "fit = cover 按视频区域裁剪" },
+    { en = "presenter notes can contain vocabulary", zh = "演讲者备注可以包含词汇" },
+    { en = "All media stays local and portable", zh = "所有媒体均为本地可移植文件" },
+]
+figure = { type = "video", source = "assets/clip.mp4", poster = { type = "file", source = "assets/poster.png" }, poster_seconds = 0, fit = "cover" }
+footnote = { en = "Video: assets/clip.mp4", zh = "视频：assets/clip.mp4" }
+
+[slides.figure_focus]
+layout = "figure_focus"
+title = { en = "Figure Focus with a Timeline", zh = "图形聚焦与时间线" }
+sections = [
+    { heading = { en = "Timeline", zh = "时间线" }, bullets = [{ en = "Horizontal orientation", zh = "水平方向" }, { en = "Each step has a label and optional text", zh = "每个步骤包含标签和可选说明" }] },
+]
+figure = { type = "timeline", orientation = "horizontal", steps = [
+    { label = { en = "Idea", zh = "想法" }, text = { en = "Start", zh = "开始" } },
+    { label = { en = "Draft", zh = "草稿" }, text = { en = "Write", zh = "编写" } },
+    { label = { en = "Review", zh = "评审" }, text = { en = "Improve", zh = "改进" } },
+    { label = { en = "Share", zh = "分享" }, text = { en = "Publish", zh = "发布" } },
+] }
+footnote = { en = "Timeline is inline; another timeline is in figures/timeline.toml", zh = "此时间线为内联；另一时间线位于 figures/timeline.toml" }
+
+[slides.bullets_with_code]
+layout = "bullets_with_code"
+title = { en = "Bullets with Editable Code", zh = "要点与可编辑代码" }
+bullets = [
+    { en = "Code remains editable in PowerPoint", zh = "代码在 PowerPoint 中保持可编辑" },
+    { en = "Syntax colors follow code_style", zh = "语法颜色遵循 code_style" },
+    { en = "Output is optional and shown below", zh = "输出可选并显示在下方" },
+]
+code = { language = "python", source = "def greet(name):\n    return f\"Hello, {name}!\"\n\nprint(greet(\"example\"))", output = "Hello, example!" }
+
+[slides.bullets]
+# A slide can live in another TOML file without an [slides.*] header.
+# Put the slide fields in that file, then replace them here with:
+# include = "path/to/slide.toml"
+layout = "bullets"
+title = { en = "Bullets Layout", zh = "要点布局" }
+bullets = [
+    { en = "This slide is defined inline.", zh = "此幻灯片为内联定义。" },
+    { en = "Separate slide files use the include field shown in the comment above.", zh = "单独的幻灯片文件使用上方注释中的 include 字段。" },
+    { en = "Relative paths resolve from presentation.toml.", zh = "相对路径相对于 presentation.toml 解析。" },
+]
+footnote = { en = "Slide include example", zh = "幻灯片 include 示例" }
+
+[slides.references]
+layout = "references"
+title = { en = "References", zh = "参考文献" }
+references = [
+    { id = 1, citation = "Example Author (2026). gengodeck Feature Tour.", url = "https://example.com/gengodeck-demo/reference" },
+    { id = 2, citation = "Example Project (2025). Placeholder Reading.", url = "https://example.com/gengodeck-demo/reading" },
+]
+footnote = { en = "URLs are clickable source links", zh = "URL 为可点击的来源链接" }
+
+[slides.two_columns]
+layout = "two_columns"
+title = { en = "Two Text Columns", zh = "双文本栏" }
+sections = [
+    { heading = { en = "Theme", zh = "主题" }, bullets = [{ en = "Colors, fonts and decorations", zh = "颜色、字体与装饰" }, { en = "Named eight-color palette", zh = "八色命名调色板" }, { en = "Cards and rounded corners", zh = "卡片与圆角" }] },
+    { heading = { en = "Content", zh = "内容" }, bullets = [{ en = "Localized sections", zh = "本地化分栏" }, { en = "Optional summary highlight", zh = "可选摘要强调" }, { en = "Optional footnote", zh = "可选脚注" }] },
+]
+summary = { en = "Sections stay open unless cards = true in the theme.", zh = "除非主题中 cards = true，否则分栏保持开放样式。" }
+footnote = { en = "Summary and footnote are optional slide fields", zh = "摘要与脚注为可选幻灯片字段" }
+
+[slides.fullscreen_video]
+# Fullscreen video uses the whole canvas with no header or footer.
+layout = "fullscreen_video"
+title = { en = "Fullscreen Video", zh = "全屏视频" }
+figure = { type = "video", source = "assets/clip.mp4", poster = { type = "file", source = "assets/poster.png" }, poster_seconds = 0.5, fit = "contain" }
+
+[slides.figure_only]
+layout = "figure_only"
+title = { en = "A Table as a Figure", zh = "作为图形使用的表格" }
+subtitle = { en = "Tables use figure type = table", zh = "表格使用 figure type = table" }
+figure = { type = "table", headers = [{ en = "Feature", zh = "功能" }, { en = "Status", zh = "状态" }], rows = [
+    [{ en = "Editable table", zh = "可编辑表格" }, { en = "Native PowerPoint table", zh = "原生 PowerPoint 表格" }],
+    [{ en = "Localized cells", zh = "本地化单元格" }, { en = "Supported", zh = "支持" }],
+    [{ en = "Row/column count", zh = "行列数量" }, { en = "Validated", zh = "已校验" }],
+] }
+summary = { en = "Figure-only supports optional subtitle, summary and footnote.", zh = "figure_only 支持可选副标题、摘要与脚注。" }
+footnote = { en = "Inline table figure", zh = "内联表格图形" }
+
+[slides.two_figures]
+layout = "two_figures"
+title = { en = "Two Figures Side by Side", zh = "并排双图" }
+figures = [
+    { include = "figures/timeline.toml" },
+    { type = "file", source = "assets/image-b.png" },
+]
+footnote = { en = "Left figure is an included timeline; right figure is an image.", zh = "左侧为引入的时间线，右侧为图片。" }
+
+[slides.bullets_with_two_figures]
+layout = "bullets_with_two_figures"
+title = { en = "Bullets and Two Figures", zh = "要点与双图" }
+bullets = [
+    { en = "Figure 1 sits above the text block", zh = "图 1 位于文本块上方" },
+    { en = "Figure 2 spans the right column", zh = "图 2 占据右栏" },
+    { en = "Table figures work here too", zh = "表格图形也可用于此布局" },
+]
+figures = [
+    { type = "table", headers = [{ en = "Key", zh = "键" }, { en = "Value", zh = "值" }], rows = [[{ en = "A", zh = "甲" }, { en = "1", zh = "1" }], [{ en = "B", zh = "乙" }, { en = "2", zh = "2" }]] },
+    { type = "file", source = "assets/image-a.png" },
+]
+footnote = { en = "Two figures plus bullets", zh = "双图与要点" }
+
+[slides.closing]
+layout = "closing"
+title = { en = "Thank You", zh = "谢谢" }
+subtitle = { en = "gengodeck example input", zh = "gengodeck 示例输入" }
+summary = { en = "Questions and discussion", zh = "问答与讨论" }
