@@ -7,7 +7,7 @@ description: Create editable multilingual PowerPoint presentations from TOML wit
 
 Resolve engine paths relative to this skill directory. Use `example/` as the working reference: read `presentation.toml`, `theme.toml`, and the relevant files under `diagrams/` and `figures/`. Adapt the examples, not every feature needs to appear in a deck.
 
-Do not run `--help` or explore the engine source or readme unless diagnosing an actual bug. Layout limitations are not bugs; adapt the content or choose another supported layout instead.
+Do not run `--help` or explore the engine source, readme or agents.md unless diagnosing an actual bug. Layout limitations are not bugs; adapt the content or choose another supported layout instead.
 
 ## Arguments
 

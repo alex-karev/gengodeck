@@ -30,6 +30,7 @@
     <li><a href="#getting-started">Getting Started</a></li>
     <li><a href="#usage">Usage</a></li>
     <li><a href="#pi-agent-skill">Pi Agent Skill</a></li>
+    <li><a href="#ai-disclosure">AI Disclosure</a></li>
     <li><a href="#license">License</a></li>
   </ol>
 </details>
@@ -45,8 +46,6 @@ Gengodeck turns TOML content and themes into `.pptx` files, one per language. Us
 - Built-in geometry, text-fit, media, and file validation, plus SVG-to-PNG screenshot exports.
 
 ![MicroVM slides in light and dark themes](assets/screenshot.png)
-
-*Light theme above, dark theme below. SVG previews, not Office renders.*
 
 ## Getting Started
 
@@ -102,6 +101,10 @@ Install uv as above, then restart Pi or run `/reload`. Invoke the skill with you
 ```
 
 The skill keeps inputs and localized PowerPoint files together in a named presentation directory. See [SKILL.md](SKILL.md) for its workflow.
+
+## AI Disclosure
+
+This project is vibe-coded: AI coding agents generated all of its code and documentation. Expect bugs and rough edges. Review generated presentations before using them.
 
 ## License
 
