@@ -30,6 +30,7 @@
     <li><a href="#getting-started">Getting Started</a></li>
     <li><a href="#usage">Usage</a></li>
     <li><a href="#pi-agent-skill">Pi Agent Skill</a></li>
+    <li><a href="#codex-and-other-agents">Codex and Other Agents</a></li>
     <li><a href="#ai-disclosure">AI Disclosure</a></li>
     <li><a href="#license">License</a></li>
   </ol>
@@ -37,7 +38,7 @@
 
 ## About The Project
 
-Gengodeck turns TOML content and themes into `.pptx` files, one per language. Use it as a standalone CLI or a skill for the Pi coding agent.
+Gengodeck turns TOML content and themes into `.pptx` files, one per language. Use it as a standalone CLI or a skill for Pi, Codex, and other coding agents.
 
 - Reusable TOML themes control colors, fonts, logos, and decorations. Switch between light and dark styles without rewriting slide content.
 - Localized slides with presenter notes drawn from the content via `note_locale`. Optional slide `notes = { en = "...", zh = "..." }` replaces that generated copy with explicit notes in the output locale. Provide every output locale; notes never appear on the slide.
@@ -101,6 +102,29 @@ Install uv as above, then restart Pi or run `/reload`. Invoke the skill with you
 ```
 
 The skill keeps inputs and localized PowerPoint files together in a named presentation directory. See [SKILL.md](SKILL.md) for its workflow.
+
+## Codex and Other Agents
+
+The repository includes an agent skill in [SKILL.md](SKILL.md). Install the whole repository, not just that file: the skill needs the bundled examples and Python package.
+
+For Codex, clone it into the user-level skills directory:
+
+```sh
+mkdir -p ~/.agents/skills
+git clone https://github.com/alex-karev/gengodeck.git ~/.agents/skills/gengodeck
+```
+
+Start a new Codex session and invoke the skill:
+
+```text
+$gengodeck Create a short presentation about Linux containers in English and Chinese.
+```
+
+For a project-only install, use that project's `.agents/skills/` directory instead of `~/.agents/skills/`.
+
+For other agents that support `SKILL.md`, follow their skill-directory conventions and point them to the whole checkout. If the agent has no skill discovery, ask it to read the checkout's `SKILL.md` and follow its workflow.
+
+The skill uses uv when available. Otherwise, it sets up and reuses one `.venv` in the repository root, shared across presentations. Fonts, Cairo, and FFmpeg still require the system setup described above.
 
 ## AI Disclosure
 
