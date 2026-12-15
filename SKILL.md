@@ -33,10 +33,10 @@ gengodeck input [output] [--theme THEME] [--vocabulary VOCABULARY] [--screenshot
 ```bash
 uv run --project /absolute/path/to/gengodeck gengodeck \
   /absolute/path/to/<presentation_name>/presentation.toml \
-  /absolute/path/to/<presentation_name>/<presentation_name>.pptx
+  /absolute/path/to/<presentation_name>.pptx
 ```
 
-The engine writes `<presentation_name>_<locale>.pptx` for each configured locale. Keep these files beside the input TOML, not in a separate output directory. Resolve validation errors and inspect representative slides with `--screenshot`; SVG previews do not replace final review in a presentation app.
+The engine writes `<presentation_name>_<locale>.pptx` for each configured locale. Keep these files beside the input directory, not in a separate output directory. Resolve validation errors and inspect representative slides with `--screenshot`; SVG previews do not replace final review in a presentation app.
 
 ## Diagrams
 
