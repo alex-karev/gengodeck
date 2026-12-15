@@ -3,7 +3,8 @@
 Assets resolve relative to their declaring configuration file. {locale} expands to the
 selected language tag. Translations can use any language tags, such as fr or ja.
 Theme includes load first; explicitly supplied inline theme fields override them.
-Without note_locale, only matching vocabulary appears in speaker notes.
+Explicit slide notes override note_locale-generated copy in the output language.
+Without either, only matching vocabulary appears in speaker notes.
 No translation service is used.
 """
 from pathlib import Path
@@ -168,6 +169,7 @@ class Slide(Model):
     layout: Layout
     title: Localized | None = None
     subtitle: Localized | None = None
+    notes: Localized | None = None
     metadata: list[Localized] | None = None
     hero: Asset | None = None
     sections: list[Section] | None = None
@@ -199,7 +201,7 @@ class Slide(Model):
             'title': ('subtitle', 'metadata', 'hero'), 'closing': ('subtitle',),
             'figure_only': ('subtitle', 'summary', 'footnote'),
         }
-        allowed = {'id', 'layout', 'title'} | set(required[self.layout]) | set(optional.get(self.layout, ()))
+        allowed = {'id', 'layout', 'title', 'notes'} | set(required[self.layout]) | set(optional.get(self.layout, ()))
         if self.layout != 'fullscreen_video':
             allowed.update(('summary', 'footnote'))
             if self.title is None and self.layout != 'figure_only':
@@ -271,9 +273,11 @@ class PresentationModel(Model):
             raise ValueError('Output locales must be unique')
         if set(self.note_locale) - set(self.locales):
             raise ValueError('note_locale keys must name configured output locales')
-        required = set(self.locales) | set(self.note_locale.values())
         for slide in self.slides.values():
             if isinstance(slide, Slide):
+                required = set(self.locales)
+                if slide.notes is None:
+                    required.update(self.note_locale.values())
                 _validate_localizations(slide, required, f'slide {slide.id}')
         if self.repo:
             check_url(self.repo)

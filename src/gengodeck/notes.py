@@ -101,7 +101,7 @@ def _vocabulary_line(visible, locale, terms):
     return '; '.join(matches)
 
 
-# Prepend matching display-language terms even when translated speaker notes are disabled.
+# Prepend vocabulary to explicit output-language notes or generated translated copy.
 def presenter_notes(spec, locale, note_locale=None, vocabulary=None):
     terms = (vocabulary or {}).get(locale, {})
     lines = []
@@ -112,10 +112,13 @@ def presenter_notes(spec, locale, note_locale=None, vocabulary=None):
         glossary = _vocabulary_line(visible, locale, terms)
         if glossary:
             lines.append(glossary)
-    other = (note_locale or {}).get(locale)
-    if other is not None:
-        copy = _slide_copy(spec, other, diagram_ascii=True)
-        if copy:
-            lines.append(copy)
+    if spec.get('notes') is not None:
+        lines.append(localized(spec['notes'], locale))
+    else:
+        other = (note_locale or {}).get(locale)
+        if other is not None:
+            copy = _slide_copy(spec, other, diagram_ascii=True)
+            if copy:
+                lines.append(copy)
     return '\n'.join(lines)
 

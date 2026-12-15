@@ -12,7 +12,8 @@ include_vocabulary = "vocabulary.toml"
 [theme]
 page_number_size = 14.0
 
-# Map a presentation locale to the language used for its speaker notes.
+# Map a presentation locale to the language used for generated speaker notes.
+# Explicit slide notes override this mapping and use the output locale.
 [note_locale]
 en = "zh"
 zh = "en"
@@ -33,6 +34,9 @@ zh = "en"
 # two_columns | fullscreen_video | figure_only | two_figures | bullets_with_two_figures
 layout = "title"
 title = { en = "gengodeck Feature Tour", zh = "gengodeck 功能导览" }
+# Optional on every layout; provide every output locale. Not shown on the slide.
+# Replaces generated slide copy in notes; matching vocabulary is still prepended.
+notes = { en = "Introduce the feature tour, then walk through the editable slide layouts.", zh = "介绍功能导览，然后逐一讲解可编辑的幻灯片布局。" }
 subtitle = { en = "A compact example of every supported input feature", zh = "所有输入特性的紧凑示例" }
 metadata = [
     { en = "Placeholder presentation", zh = "占位演示文稿" },

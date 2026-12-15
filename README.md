@@ -40,7 +40,7 @@
 Gengodeck turns TOML content and themes into `.pptx` files, one per language. Use it as a standalone CLI or a skill for the Pi coding agent.
 
 - Reusable TOML themes control colors, fonts, logos, and decorations. Switch between light and dark styles without rewriting slide content.
-- Localized slides with presenter notes drawn from the content. Notes can use a different language from the slides.
+- Localized slides with presenter notes drawn from the content via `note_locale`. Optional slide `notes = { en = "...", zh = "..." }` replaces that generated copy with explicit notes in the output locale. Provide every output locale; notes never appear on the slide.
 - Optional locale-specific vocabulary adds matching terms and translations to presenter notes, not to the slide itself.
 - Theme-aware diagrams, editable tables and code, timelines, images, and embedded videos.
 - Built-in geometry, text-fit, media, and file validation, plus SVG-to-PNG screenshot exports.
