@@ -22,13 +22,26 @@ gengodeck input [output] [--theme THEME] [--vocabulary VOCABULARY] [--screenshot
 
 - `--screenshot SELECTOR PNG`: export SVG → PNG previews without Office. Select one-based slides with `2`, `2-4`, or `2,5,8,9`; append `;COLSxROWS` for a grid. Quote selectors containing `;`. `--screenshot '2,5,8,9;2x2' screenshots/grid.png` writes one grid. `--screenshot 2-4 scr.png` writes `scr_2.png` through `scr_4.png`. Overflow grids paginate as `grid_1.png`, etc.; multilingual builds add locale suffixes before numbering. CairoSVG rasterizes the built slide geometry; these previews are not exact Office renders.
 
+## Environment
+
+Use `uv` when available. If `uv` is missing, keep one shared virtual environment at `<absolute skill directory>/.venv`, beside this `SKILL.md`. Resolve the skill directory to its absolute path and use that same path on every run. Do not create a venv in each presentation directory or the current working directory. Do not install into system Python.
+
+First check whether `<absolute skill directory>/.venv/bin/gengodeck` exists and runs. If it works, reuse it and skip setup. Otherwise, create `.venv` only if it does not exist, then install the engine into it:
+
+```bash
+python3 -m venv /absolute/path/to/gengodeck/.venv
+/absolute/path/to/gengodeck/.venv/bin/python -m pip install -e /absolute/path/to/gengodeck
+```
+
+Then replace `uv run --project /absolute/path/to/gengodeck gengodeck` in all commands with `/absolute/path/to/gengodeck/.venv/bin/gengodeck`, including preview commands. The `/absolute/path/to/gengodeck` paths above must all refer to the resolved skill directory. Never delete or recreate an existing `.venv` during routine setup. If Python's venv support or required system libraries are missing, ask the user before installing system packages.
+
 ## Workflow
 
 1. Establish the topic, audience, languages, content, and visual style from the user's request. Ask only for missing essentials.
 2. Create `<presentation_name>/` in the user's working directory. Keep `presentation.toml`, `theme.toml`, `assets/`, and any `diagrams/` or `figures/` there, following `example/`. Copy only needed assets; replace placeholders with supplied or appropriate media.
 3. Use flat `[slides.<id>]` tables and the layouts shown in `example/presentation.toml`. Put diagrams in separate TOML files and include them as figures.
 4. Keep slide brief: short labels and points that support the user's spoken explanation. Do not add a summary to every slide. Omit unnecessary footnotes. Do not create vocabulary config or vocabulary includes unless requested.
-5. Generate with uv, using absolute paths when the presentation is outside this skill directory:
+5. Generate with uv or the virtual environment fallback above, using absolute paths when the presentation is outside this skill directory:
 
 ```bash
 uv run --project /absolute/path/to/gengodeck gengodeck \
