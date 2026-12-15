@@ -1,7 +1,6 @@
 # A theme can inherit another theme file first; fields in this file override it.
 # include_theme = "path/to/base-theme.toml"
 
-mode = "light"
 # Colors accept six-digit hex values.
 background = "#FBFCFE"
 foreground = "#1B2430"

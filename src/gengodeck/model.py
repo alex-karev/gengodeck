@@ -101,7 +101,6 @@ class TitleDecorations(Model):
 
 
 class Theme(Model):
-    mode: Literal['light', 'dark'] = 'light'
     background: Color = '#FFFFFF'
     foreground: Color = '#1C2736'
     accent: Color = '#205185'
